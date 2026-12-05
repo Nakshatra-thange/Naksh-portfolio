@@ -57,6 +57,9 @@
     };
   
     const normalizePath = (rawPath) => rawPath.replace(/\/+$/, '') || '/';
+    // /main/ is the atrium (the four folders) without the opening video in front of it.
+    const MAIN_PATH = '/main';
+    const isMainPath = () => normalizePath(window.location.pathname) === MAIN_PATH;
   
     const renderRoute = () => {
       if (!routeView) return;
@@ -104,7 +107,7 @@
       const target = new URL(link.href, window.location.href);
       const nextPath = normalizePath(target.pathname);
   
-      if (target.origin !== window.location.origin || !(Object.hasOwn(routeTitles, nextPath) || nextPath === '/')) return;
+      if (target.origin !== window.location.origin || !(Object.hasOwn(routeTitles, nextPath) || nextPath === '/' || nextPath === MAIN_PATH)) return;
   
       event.preventDefault();
       if (normalizePath(window.location.pathname) !== nextPath) {
@@ -117,7 +120,10 @@
     // while hidden, so measure it again now that it is visible.
     const showRoute = () => {
       renderRoute();
-      if (!document.body.classList.contains('has-route')) layout();
+      if (!document.body.classList.contains('has-route')) {
+        layout();
+        if (isMainPath()) goToAtrium();
+      }
     };
     window.addEventListener('popstate', showRoute);
     renderRoute();
@@ -291,6 +297,29 @@
       });
     }
   
+    // ---------- /main/: the atrium as its own address -----------------------
+
+    // Jump straight to the atrium, skipping the opening (used for /main/ and "Back to the portfolio").
+    function goToAtrium() {
+      cancelGlide();
+      state.journeyDone = true;
+      if (!video.paused) video.pause();
+      requestImages();
+      state.programmaticY = L.arrival;
+      window.scrollTo(0, L.arrival);
+    }
+
+    // The address follows the scroll: / while on the opening, /main/ once the atrium is reached.
+    function syncMainUrl(y) {
+      if (document.body.classList.contains('has-route')) return;
+      const path = normalizePath(window.location.pathname);
+      if (path === '/' && y >= L.arrival - 1) {
+        history.replaceState(history.state, '', MAIN_PATH + '/' + window.location.search + window.location.hash);
+      } else if (path === MAIN_PATH && y <= 1) {
+        history.replaceState(history.state, '', '/' + window.location.search + window.location.hash);
+      }
+    }
+
     // ---------- Journey control --------------------------------------------
   
     function canAutoTravel() {
@@ -371,6 +400,7 @@
         if (!state.glide) scheduleSnap();
       }
       if (y > 1) requestImages();
+      syncMainUrl(y);
       state.lastY = y;
     }, { passive: true });
   
@@ -555,6 +585,7 @@
   
     layout();
     notePlayback();
-    safePlay();
+    if (isMainPath()) goToAtrium();
+    else safePlay();
     requestAnimationFrame((t) => { last = t; frameLoop(t); });
   })();

@@ -5,6 +5,7 @@ from urllib.parse import urlsplit
 
 
 ROUTES = {
+    "/main",
     "/aboutme",
     "/voiceai",
     "/ai-and-me",

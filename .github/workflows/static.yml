@@ -39,7 +39,7 @@ jobs:
       # 404.html is the same page, as a fallback for any other path.
       - name: Create route folders
         run: |
-          for route in aboutme voiceai ai-and-me fullstack essays know-me-better; do
+          for route in main aboutme voiceai ai-and-me fullstack essays know-me-better; do
             mkdir -p "$route"
             cp index.html "$route/index.html"
           done
