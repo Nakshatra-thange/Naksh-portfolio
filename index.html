@@ -33,8 +33,13 @@
               cached cut — change it whenever the videos are replaced.
             -->
             <video id="intro" class="intro" muted playsinline autoplay preload="auto"
-                   poster="assets/intro-poster.jpg?v=4k-3659c942" width="3840" height="2160"
+                   poster="assets/intro-poster-1920.jpg?v=4k-3659c942" width="3840" height="2160"
                    disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1">
+              <!-- Sized by screen so the opening starts fast: 1080p (~3 MB) on phones and small screens,
+                   1440p (~4 MB) on laptops and desktops, the 4K master (~26 MB) only on very wide screens.
+                   Browsers that ignore media="" take the first (lightest) source. -->
+              <source src="assets/intro-1080.mp4?v=4k-3659c942" type="video/mp4" media="(max-width: 1100px)">
+              <source src="assets/intro-1440.mp4?v=4k-3659c942" type="video/mp4" media="(max-width: 2560px)">
               <source src="assets/intro.mp4?v=4k-3659c942" type="video/mp4">
               <source src="assets/intro.webm?v=4k-3659c942" type="video/webm">
             </video>
@@ -310,9 +315,9 @@
     <div class="portfolio-route__content"><p class="portfolio-route__eyebrow">A new dimension</p><h1></h1><p class="portfolio-route__note">This space is ready for your story.</p></div>
     <div class="about-page" hidden>
       <section class="about-hero" aria-label="About me">
-      <img class="about-architecture about-architecture--acropolis" src="assets/main/acropolis-1000.webp" alt="The Acropolis above Athens">
-      <img class="about-architecture about-architecture--capital" src="assets/main/capital-640.webp" alt="Carved Corinthian capital">
-      <img class="about-architecture about-architecture--statue" src="assets/main/doryphoros-450.webp" alt="Classical Greek statue">
+      <img loading="lazy" class="about-architecture about-architecture--acropolis" src="assets/main/acropolis-1000.webp" alt="The Acropolis above Athens">
+      <img loading="lazy" class="about-architecture about-architecture--capital" src="assets/main/capital-640.webp" alt="Carved Corinthian capital">
+      <img loading="lazy" class="about-architecture about-architecture--statue" src="assets/main/doryphoros-450.webp" alt="Classical Greek statue">
       <svg class="about-architecture-drawing" viewBox="0 0 260 560" aria-hidden="true">
         <g fill="none" stroke="currentColor" stroke-width="2">
           <path d="M28 174 130 110l102 64H28Zm10 14h184v24H38zm14 24v236m26-236v236m34-236v236m36-236v236m34-236v236m26-236v236M28 448h204v26H28zm-12 28h228v20H16z"/>
@@ -324,7 +329,7 @@
         <div class="about-id-card">
           <div class="id-card__clip" aria-hidden="true"></div>
           <p class="id-card__heading">NAKSHATRA<br><span>THANGE</span></p>
-          <img id="about-photo-preview" src="assets/me.png" alt="Nakshatra">
+          <img loading="lazy" id="about-photo-preview" src="assets/me-320.jpg" alt="Nakshatra">
           <label class="id-card__field"><span>FOCUS</span><input type="text" value="Voice AI · Fullstack"></label>
           <label class="id-card__field"><span>BASED IN</span><input type="text" value="Pune, India"></label>
           <p class="id-card__footer">ATHENS · EST. IN IDEAS</p>
@@ -366,9 +371,9 @@
     </div>
 
     <div class="essays-page" hidden>
-      <img class="about-architecture about-architecture--acropolis" src="assets/main/acropolis-1000.webp" alt="">
-      <img class="about-architecture about-architecture--capital" src="assets/main/capital-640.webp" alt="">
-      <img class="about-architecture about-architecture--statue" src="assets/main/doryphoros-450.webp" alt="">
+      <img loading="lazy" class="about-architecture about-architecture--acropolis" src="assets/main/acropolis-1000.webp" alt="">
+      <img loading="lazy" class="about-architecture about-architecture--capital" src="assets/main/capital-640.webp" alt="">
+      <img loading="lazy" class="about-architecture about-architecture--statue" src="assets/main/doryphoros-450.webp" alt="">
       <svg class="about-architecture-drawing" viewBox="0 0 260 560" aria-hidden="true">
         <g fill="none" stroke="currentColor" stroke-width="2">
           <path d="M28 174 130 110l102 64H28Zm10 14h184v24H38zm14 24v236m26-236v236m34-236v236m36-236v236m34-236v236m26-236v236M28 448h204v26H28zm-12 28h228v20H16z"/>
@@ -388,8 +393,8 @@
 
     <div class="topic-page" id="voice-page" hidden>
       <header class="topic-hero">
-        <img class="about-architecture about-architecture--acropolis" src="assets/main/acropolis-1000.webp" alt="">
-        <img class="about-architecture about-architecture--capital" src="assets/main/capital-640.webp" alt="">
+        <img loading="lazy" class="about-architecture about-architecture--acropolis" src="assets/main/acropolis-1000.webp" alt="">
+        <img loading="lazy" class="about-architecture about-architecture--capital" src="assets/main/capital-640.webp" alt="">
         <svg class="about-architecture-drawing" viewBox="0 0 260 560" aria-hidden="true">
           <g fill="none" stroke="currentColor" stroke-width="2">
             <path d="M28 174 130 110l102 64H28Zm10 14h184v24H38zm14 24v236m26-236v236m34-236v236m36-236v236m34-236v236m26-236v236M28 448h204v26H28zm-12 28h228v20H16z"/>
@@ -420,8 +425,8 @@
 
     <div class="topic-page" id="ai-page" hidden>
       <header class="topic-hero">
-        <img class="about-architecture about-architecture--acropolis" src="assets/main/acropolis-1000.webp" alt="">
-        <img class="about-architecture about-architecture--capital" src="assets/main/capital-640.webp" alt="">
+        <img loading="lazy" class="about-architecture about-architecture--acropolis" src="assets/main/acropolis-1000.webp" alt="">
+        <img loading="lazy" class="about-architecture about-architecture--capital" src="assets/main/capital-640.webp" alt="">
         <svg class="about-architecture-drawing" viewBox="0 0 260 560" aria-hidden="true">
           <g fill="none" stroke="currentColor" stroke-width="2">
             <path d="M28 174 130 110l102 64H28Zm10 14h184v24H38zm14 24v236m26-236v236m34-236v236m36-236v236m34-236v236m26-236v236M28 448h204v26H28zm-12 28h228v20H16z"/>
@@ -458,8 +463,8 @@
 
     <div class="topic-page" id="fullstack-page" hidden>
       <header class="topic-hero">
-        <img class="about-architecture about-architecture--acropolis" src="assets/main/acropolis-1000.webp" alt="">
-        <img class="about-architecture about-architecture--capital" src="assets/main/capital-640.webp" alt="">
+        <img loading="lazy" class="about-architecture about-architecture--acropolis" src="assets/main/acropolis-1000.webp" alt="">
+        <img loading="lazy" class="about-architecture about-architecture--capital" src="assets/main/capital-640.webp" alt="">
         <svg class="about-architecture-drawing" viewBox="0 0 260 560" aria-hidden="true">
           <g fill="none" stroke="currentColor" stroke-width="2">
             <path d="M28 174 130 110l102 64H28Zm10 14h184v24H38zm14 24v236m26-236v236m34-236v236m36-236v236m34-236v236m26-236v236M28 448h204v26H28zm-12 28h228v20H16z"/>
@@ -499,16 +504,16 @@
 
   <noscript>
     <style>.threshold{height:100vh}.stage{position:relative}.whisper,.countdown,.intro{display:none}.atrium{position:relative;margin-top:0;opacity:1;visibility:visible}.piece img{opacity:1}.noscript-intro{position:absolute;top:0;left:0;width:100%;height:100vh;object-fit:cover;z-index:3}</style>
-    <video class="noscript-intro" muted playsinline autoplay loop poster="assets/intro-poster.jpg?v=4k-3659c942">
+    <video class="noscript-intro" muted playsinline autoplay loop poster="assets/intro-poster-1920.jpg?v=4k-3659c942">
       <source src="assets/intro.webm?v=4k-3659c942" type='video/webm; codecs="vp9"'>
       <source src="assets/intro.mp4?v=4k-3659c942" type='video/mp4; codecs="avc1.640033"'>
     </video>
   </noscript>
 
-  <script src="main.js?v=passage-scroll-20261124n" defer></script>
-  <script src="accordion.js?v=passage-scroll-20261124n" defer></script>
-  <script src="voiceai.js?v=passage-scroll-20261124n" defer></script>
-  <script src="aiandme.js?v=passage-scroll-20261124n" defer></script>
-  <script src="fullstack.js?v=passage-scroll-20261124n" defer></script>
+  <script src="main.js?v=fast-load-20261205" defer></script>
+  <script src="accordion.js?v=fast-load-20261205" defer></script>
+  <script src="voiceai.js?v=fast-load-20261205" defer></script>
+  <script src="aiandme.js?v=fast-load-20261205" defer></script>
+  <script src="fullstack.js?v=fast-load-20261205" defer></script>
 </body>
 </html>

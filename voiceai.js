@@ -10,7 +10,7 @@ const RESEARCH = [
   {
     title: 'Acoustic Echo Cancellation: Which AEC Actually Works?',
     subtitle: 'Benchmarking NKF, WebRTC AEC3 and DTLN for voice agents',
-    github: 'GITHUB_URL_1',
+    github: 'https://github.com/Nakshatra-thange/acoustic-echo-cancellation-AEC-',
     problem: [
       "In a voice agent, the assistant's voice leaves the speaker and gets picked up by the mic again. That is echo.",
       "AEC must do two things at once: remove the agent's voice, and keep the human's voice clear.",
@@ -39,7 +39,7 @@ const RESEARCH = [
   {
     title: 'AEC + VAD for Real-Time Barge-In',
     subtitle: 'Can echo cancellation fix false interruptions in voice agents?',
-    github: 'GITHUB_URL_2',
+    github: 'https://github.com/Nakshatra-thange/acoustic-echo-cancellation-AEC-',
     problem: [
       'When an AI agent is talking, its own voice leaks into the mic and VAD mistakes it for the user speaking.',
       'That causes false interruptions and makes it hard to detect a real human barge-in.',
@@ -68,7 +68,7 @@ const RESEARCH = [
   {
     title: 'TurnSense: End-of-Turn Detection in Hindi and Hinglish',
     subtitle: 'Do existing turn detectors survive real code-switched conversation?',
-    github: 'GITHUB_URL_3',
+    github: 'https://github.com/Nakshatra-thange/turnsense',
     problem: [
       'A voice agent must know when the user has actually finished speaking. Cut in too early and it interrupts, wait too long and it feels slow.',
       'Existing end-of-turn (EOT) systems are mostly tested on clean benchmarks, not natural Hindi-English code-switched speech.',
@@ -179,19 +179,19 @@ const PROJECTS = [
   const { el, section, bullets, linksRow, stats, note, build } = window.Accordion;
 
   const researchBody = (item) => [
+    linksRow([{ label: 'GitHub', href: item.github }], 'top'),
     section(1, 'The Problem', bullets(item.problem)),
     section(2, 'What I Found', bullets(item.found)),
     section(3, 'The Solution', bullets(item.solution)),
     section(4, 'How I Found It', bullets(item.how)),
-    linksRow([{ label: 'GitHub', href: item.github }]),
   ];
 
   const projectBody = (item) => [
     item.tag ? el('p', 'acc-tag', item.tag) : null,
+    linksRow(item.links, 'top'),
     section(1, 'The Problem', bullets(item.problem)),
     section(2, 'What I Built', bullets(item.built, true)),
     section(3, 'Results', stats(item.results), ...(item.notes || []).map((n) => note(n)), note(item.limits, 'acc-limits')),
-    linksRow(item.links),
   ];
 
   build(document.getElementById('research-list'), RESEARCH, 'research', researchBody);

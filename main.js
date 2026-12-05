@@ -110,10 +110,16 @@
       if (normalizePath(window.location.pathname) !== nextPath) {
         history.pushState({}, '', target.pathname);
       }
-      renderRoute();
+      showRoute();
     });
-  
-    window.addEventListener('popstate', renderRoute);
+
+    // Back on the opening after a sub-page (e.g. arrived via a shared /voiceai/ link): it was measured
+    // while hidden, so measure it again now that it is visible.
+    const showRoute = () => {
+      renderRoute();
+      if (!document.body.classList.contains('has-route')) layout();
+    };
+    window.addEventListener('popstate', showRoute);
     renderRoute();
   
     const photoInput = $('#about-photo');
@@ -222,7 +228,11 @@
   
     // ---------- Footage -----------------------------------------------------
   
+    // While a sub-page (/voiceai/ etc.) is open, the opening is hidden: leave the footage idle.
+    const onSubpage = () => document.body.classList.contains('has-route');
+
     function safePlay() {
+      if (onSubpage()) { if (!video.paused) video.pause(); return; }
       if (state.playPending || !video.paused || (video.ended && state.autoRunning)) return;
       state.playPending = true;
       const pr = video.play();
@@ -249,6 +259,7 @@
     // The footage has played in full, once, at its natural speed: the camera takes over.
     // A visitor who chose to stay gets the loop instead.
     function onFootageEnd() {
+      if (onSubpage()) return;
       if (state.p > 0.001 || state.autoRunning) return;
       if (canAutoTravel()) startAutoJourney();
       else if (state.stayed || state.journeyDone || reduceMotion) restartLoop();
