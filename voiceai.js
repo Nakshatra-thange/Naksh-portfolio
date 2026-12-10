@@ -100,6 +100,36 @@ const RESEARCH = [
 // notes (optional extra lines under the stats), limits (one small line), links.
 const PROJECTS = [
   {
+    title: 'Travel Voice',
+    subtitle: 'Real-time voice search for Indian flights and trains in English, Hindi and Hinglish',
+    problem: [
+      'A travel voice agent has to recognize Indian place names even as partial transcripts change.',
+      'It must keep track of the trip through clarifications, corrections and interruptions, and ground its answers in provider data.',
+    ],
+    built: [
+      'A LiveKit audio pipeline with Silero voice activity detection, streaming Sarvam speech recognition, and Sarvam text-to-speech.',
+      'Custom turn detection stabilizes partial transcripts and cancels playback when the user interrupts.',
+      'The agent keeps trip details across follow-up questions and lets users correct them or switch between flights and trains.',
+      'Validated lookups use RailRadar and Aviationstack. Journey cards show where results came from and label simulated data.',
+    ],
+    results: [
+      { value: '91.7%', label: 'End-of-turn F1 on Hindi speech replay, with 1 false cutoff in 23 examples where the speaker was still talking' },
+      { value: '92.3%', label: 'Top-1 place-name resolution on a fixed test set' },
+      { value: '42/42', label: 'Grounding checks passed in deterministic tests' },
+      { value: '115/115', label: 'Dialogue slot transitions matched in updated text replay with the LLM disabled' },
+      { value: '2/10 and 4/6', label: 'End-to-end tasks completed in two separate synthetic voice cohorts' },
+      { value: '2.23 s', label: 'Median time to first response audio on successful tasks in the second cohort' },
+    ],
+    notes: [
+      'Speech recognition word error rates were 5.59% for English, 20.30% for Hindi and 48.02% for Hinglish, with 20 human recordings per language.',
+    ],
+    limits: 'The end-to-end tests used synthetic audio. Live mode covers published flight and train data. Booking, fare checks and seat availability are outside its scope.',
+    links: [
+      { label: 'GitHub', href: 'https://github.com/Nakshatra-thange/Travel-va' },
+      { label: 'Live demo', href: 'https://www.loom.com/share/018f9dcf9465483c8c86ba8aa7d1df13' },
+    ],
+  },
+  {
     title: 'Black Box: the flight recorder for emergency care',
     subtitle: 'Offline Hindi + English voice documentation for ambulances, with a tamper-proof record',
     tag: 'Built for a hackathon',
