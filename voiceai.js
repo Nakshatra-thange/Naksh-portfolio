@@ -198,7 +198,7 @@ const PROJECTS = [
     limits: 'Honest limits: small evals (12 clips, one speaker), and the scoring evaluator is an unvalidated LLM judge, so read the scores as indicative.',
     links: [
       { label: 'GitHub', href: 'https://github.com/Nakshatra-thange/superkalam' },
-      { label: 'Live demo', href: 'DEMO_URL_2' },
+      { label: 'Live demo', href: 'https://www.loom.com/share/8a119dd25a0a4f2882e5975d722f15c7' },
     ],
   },
 ];
